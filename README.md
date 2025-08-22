@@ -10,11 +10,11 @@ Zimbra Prometheus Exporter + Grafana Dashboard
 
 
 The following environment is tested:
-* Ubuntu 18.04
-* Zimbra 8.8.15 
-* Python 3.6 & PIP3
-* Prometheus 2.18
-* Grafana 8.2.5
+* Ubuntu 22.04
+* Zimbra 10.1.10
+* Python 3.10 & PIP3
+* Prometheus 3.5.0
+* Grafana 12.1.0
 
 
 ---
@@ -28,11 +28,13 @@ pip3 install flask
 pip3 install prometheus_client
 pip3 install psutil
 
-wget https://raw.githubusercontent.com/jasoncheng7115/zimbra_dashboards/main/zimbra_exporter.py -O /opt/zimbra_exporter.py
+wget https://raw.githubusercontent.com/danfossi/zimbra_dashboards/main/zimbra_exporter.py -O /opt/zimbra_exporter.py
 chmod +x /opt/zimbra_exporter.py
 
-wget https://raw.githubusercontent.com/jmutai/telegraf-ansible/master/templates/zimbra_pflogsumm.pl.j2 -O /opt/zimbra_pflogsumm.pl
+wget https://raw.githubusercontent.com/danfossi/zimbra_dashboards/main/zimbra_pflogsumm.pl -O /opt/zimbra_pflogsumm.pl
 chmod +x /opt/zimbra_pflogsumm.pl
+
+wget https://raw.githubusercontent.com/danfossi/zimbra_dashboards/main/99_node_exporter -O /etc/sudoers.d/99_node_exporter
 ```
 
 >  p.s: the zimbra part of the stats information uses jmutai's "zimbra_pflogsumm.pl" to get log statistics.
@@ -71,9 +73,10 @@ PORT_WEBCLIENT = '443'
 ## Set to run as a service:
 
 ```
-wget https://raw.githubusercontent.com/jasoncheng7115/zimbra_dashboards/main/zimbra_exporter.service -O /etc/systemd/system/zimbra_exporter.service
+wget https://raw.githubusercontent.com/danfossi/zimbra_dashboards/main/zimbra_exporter.service -O /etc/systemd/system/zimbra_exporter.service
 
 systemctl daemon-reload
-systemctl start zimbra_exporter
 systemctl enable zimbra_exporter
+systemctl start zimbra_exporter
+systemctl status zimbra_exporter
 ```
